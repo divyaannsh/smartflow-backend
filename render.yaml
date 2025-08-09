@@ -3,13 +3,19 @@ services:
     name: smartflow-backend
     env: node
     plan: free
+    rootDir: .
     buildCommand: npm install
     startCommand: node index.js
-    rootDir: .
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
     envVars:
       - key: NODE_ENV
         value: production
       - key: JWT_SECRET
         value: smartflow-jwt-secret-key-2024-production
-      - key: PORT
-        value: 8080
+      - key: DB_FILE
+        value: /data/project_manager.db
+      - key: FRONTEND_URL
+        value: https://your-frontend.vercel.app
